@@ -199,7 +199,7 @@ validation layer: vkCmdDrawIndexed(): VkPipeline 0xf000000000f[] defined with Vk
 validation layer: VkPipeline 0xf000000000f[] uses set #0 but that set is not bound.
 ```
 
-## vktri
+### vktri
 ```
 02-vktri/build$ ./vkcube
 failed to initialize wayland, falling back to xcb
