@@ -6,114 +6,80 @@ Package: mesa-vulkan-drivers
 Version: 22.1~git2204010600.be1b30~oibaf~f
 ```
 
-### VulkanTest
+### vulkan-tutorial
+**00_a_extensions_count** - **01_instance_creation**
+
+Just works.
+
+**02_validation_layers** - **03_physical_device_selection**
+
 Run with llvmpipe:
 ```
-01-VulkanTest$ ./VulkanTest.bin
-18 extensions supported
+02_validation_layers$ ./02_validation_layers.bin 
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 1.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 6.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 11.  Skipping ICD.
 ```
 Run with panvk:
 ```
-01-VulkanTest$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./VulkanTest.bin
-18 extensions supported
+02_validation_layers$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./02_validation_layers.bin 
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 1.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 6.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 11.  Skipping ICD.
 ```
+**04_logical_device** - **14_command_buffers**
 
-### VulkanTutorialTriangle
 Run with llvmpipe:
 ```
-02-VulkanTutorialTriangle$ ./VulkanTutorialTriangle.bin
-validation layers requested, but not available!
-```
-Run with panvk:
-```
-02-VulkanTutorialTriangle$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./VulkanTutorialTriangle.bin
-validation layers requested, but not available!
-```
-
-### HelloTriangle
-Run with llvmpipe:
-```
-03-HelloTriangle$ ./HelloTriangle.bin
-supported extensions:
-        VK_KHR_get_physical_device_properties2
-        VK_KHR_surface
-        VK_KHR_wayland_surface
-        VK_KHR_device_group_creation
-        VK_KHR_external_fence_capabilities
-        VK_KHR_external_memory_capabilities
-        VK_KHR_external_semaphore_capabilities
-        VK_KHR_get_surface_capabilities2
-        VK_KHR_surface_protected_capabilities
-        VK_KHR_xcb_surface
-        VK_KHR_xlib_surface
-        VK_EXT_debug_report
-        VK_KHR_display
-        VK_KHR_get_display_properties2
-        VK_EXT_acquire_xlib_display
-        VK_EXT_direct_mode_display
-        VK_EXT_display_surface_counter
-        VK_EXT_debug_utils
-created vulkan instance
-skipped creating debug callback
-created window surface
-physical device with vulkan support found
-physical device supports version 1.3.210
-physical device supports swap chains
-physical device has 1 queue families
-queue family #0 supports graphics
-queue family #0 supports presentation
+04_logical_device$ ./04_logical_device.bin 
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 1.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 6.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 11.  Skipping ICD.
 WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
-created logical device
-acquired graphics and presentation queues
-created semaphores
-created command pool for graphics queue family
-set up vertex and index buffers
-using 4 images for swap chain
-created swap chain
-acquired swap chain images
-created render pass
-created image views for swap chain images
-created framebuffers for swap chain image views
-terminate called after throwing an instance of 'std::length_error'
-  what():  cannot create std::vector larger than max_size()
-Aborted
 ```
 Run with panvk:
 ```
-03-HelloTriangle$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./HelloTriangle.bin
-supported extensions:
-        VK_KHR_get_physical_device_properties2
-        VK_KHR_surface
-        VK_KHR_wayland_surface
-        VK_KHR_device_group_creation
-        VK_KHR_external_fence_capabilities
-        VK_KHR_external_memory_capabilities
-        VK_KHR_external_semaphore_capabilities
-        VK_KHR_get_surface_capabilities2
-        VK_KHR_surface_protected_capabilities
-        VK_KHR_xcb_surface
-        VK_KHR_xlib_surface
-        VK_EXT_debug_report
-        VK_KHR_display
-        VK_KHR_get_display_properties2
-        VK_EXT_acquire_xlib_display
-        VK_EXT_direct_mode_display
-        VK_EXT_display_surface_counter
-        VK_EXT_debug_utils
-created vulkan instance
-skipped creating debug callback
-created window surface
+04_logical_device$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./04_logical_device.bin 
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 1.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 6.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 11.  Skipping ICD.
 WARNING: panvk is not a conformant vulkan implementation, testing use only.
 WARNING: panvk is not a conformant vulkan implementation, testing use only.
 WARNING: panvk is not a conformant vulkan implementation, testing use only.
-physical device with vulkan support found
-physical device supports version 1.0.210
-physical device supports swap chains
-physical device has 1 queue families
-queue family #0 supports graphics
-queue family #0 supports presentation
-failed to create logical device
 ```
+**15_hello_triangle** - **17_swap_chain_recreation**
+```
+Run with llvmpipe: same output, show triangle.
+Run with panvk: same output, show black screen.
+```
+Example **18_vertex_input** are intermediate and show warnings.
+
+**19_vertex_buffer** - **20_staging_buffer**
+```
+Run with llvmpipe: same output, show triangle.
+Run with panvk: same output, show triangle.
+```
+**21_index_buffer**
+
+Run with llvmpipe: same output, show square.
+
+Run with panvk: show square with output 
+```
+21_index_buffer$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./21_index_buffer.bin 
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 1.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 6.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 11.  Skipping ICD.
+WARNING: panvk is not a conformant vulkan implementation, testing use only.
+WARNING: panvk is not a conformant vulkan implementation, testing use only.
+WARNING: panvk is not a conformant vulkan implementation, testing use only.
+WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
+WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
+WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
+WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
+...
+```
+Example **22_descriptor_layout** are intermediate and show warnings.
+
 
 ### vktri
 Run with llvmpipe:
@@ -182,7 +148,7 @@ All examples worked as expected. Examples 18 and 22 are intermediate and show wa
 
 **18_vertex_input**
 ```
-01-vulkan-tutorial/18_vertex_input$ ./18_vertex_input.bin 
+18_vertex_input$ ./18_vertex_input.bin 
 validation layer: VkPipeline 0xe000000000e[] expects that this Command Buffer's vertex binding Index 0 should be set via vkCmdBindVertexBuffers. This is because VkVertexInputBindingDescription struct at index 0 of pVertexBindingDescriptions has a binding value of 0. The Vulkan spec states: All vertex input bindings accessed via vertex input variables declared in the vertex shader entry point's interface must have valid buffers bound (https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#VUID-vkCmdDraw-None-02720)
 validation layer: VkPipeline 0xe000000000e[] expects that this Command Buffer's vertex binding Index 0 should be set via vkCmdBindVertexBuffers. This is because VkVertexInputBindingDescription struct at index 0 of pVertexBindingDescriptions has a binding value of 0. The Vulkan spec states: All vertex input bindings accessed via vertex input variables declared in the vertex shader entry point's interface must have valid buffers bound (https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#VUID-vkCmdDraw-None-02720)
 validation layer: VkFence 0x150000000015[] is in use. The Vulkan spec states: Each element of pFences must not be currently associated with any queue command that has not yet completed execution on that queue (https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#VUID-vkResetFences-pFences-01123)
@@ -192,7 +158,7 @@ failed to submit draw command buffer!
 ```
 **22_descriptor_layout**
 ```
-01-vulkan-tutorial/22_descriptor_layout$ ./22_descriptor_layout.bin 
+22_descriptor_layout$ ./22_descriptor_layout.bin 
 validation layer: vkCmdDrawIndexed(): VkPipeline 0xf000000000f[] defined with VkPipelineLayout 0xe000000000e[] is not compatible for maximum set statically used 0 with bound descriptor sets, last bound with VkPipelineLayout 0x0[] The Vulkan spec states: For each set n that is statically used by the VkPipeline bound to the pipeline bind point used by this command, a descriptor set must have been bound to n at the same pipeline bind point, with a VkPipelineLayout that is compatible for set n, with the VkPipelineLayout used to create the current VkPipeline, as described in Pipeline Layout Compatibility (https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#VUID-vkCmdDrawIndexed-None-02697)
 validation layer: VkPipeline 0xf000000000f[] uses set #0 but that set is not bound.
 validation layer: vkCmdDrawIndexed(): VkPipeline 0xf000000000f[] defined with VkPipelineLayout 0xe000000000e[] is not compatible for maximum set statically used 0 with bound descriptor sets, last bound with VkPipelineLayout 0x0[] The Vulkan spec states: For each set n that is statically used by the VkPipeline bound to the pipeline bind point used by this command, a descriptor set must have been bound to n at the same pipeline bind point, with a VkPipelineLayout that is compatible for set n, with the VkPipelineLayout used to create the current VkPipeline, as described in Pipeline Layout Compatibility (https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#VUID-vkCmdDrawIndexed-None-02697)
