@@ -76,9 +76,30 @@ WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
 WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
 WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
 WARNING: Crawling index buffers from the CPU isn't valid in Vulkan
-...
+... endless ...
 ```
 Example **22_descriptor_layout** are intermediate and show warnings.
+
+**23_descriptor_sets** - **24_texture_image**
+```
+Run with llvmpipe: same output, show spinning square.
+Run with panvk: same endless output, show spinning square. 
+```
+**25_sampler** - **30_multisampling**
+
+Run with llvmpipe: same output, show spinning square/picture/model.
+
+Run with panvk: show spinning square/picture/model with output 
+```
+25_sampler$ PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./25_sampler.bin 
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 1.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 6.  Skipping ICD.
+validation layer: terminator_CreateInstance: Failed to CreateInstance in ICD 11.  Skipping ICD.
+WARNING: panvk is not a conformant vulkan implementation, testing use only.
+WARNING: panvk is not a conformant vulkan implementation, testing use only.
+WARNING: panvk is not a conformant vulkan implementation, testing use only.
+WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
+```
 
 
 ### vktri
