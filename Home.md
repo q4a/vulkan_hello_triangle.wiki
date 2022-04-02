@@ -135,7 +135,7 @@ WARNING: panvk is not a conformant vulkan implementation, testing use only.
 vendor id 0000, device name Mali-T760 (Panfrost)
 Segmentation fault
 ```
-### vkcubepp from https://packages.ubuntu.com/focal/vulkan-tools
+### vkcubepp from vulkan-tools
 Run with llvmpipe:
 ```
 $ vkcubepp
@@ -148,7 +148,7 @@ WARNING: panvk is not a conformant vulkan implementation, testing use only.
 WARNING: panvk is not a conformant vulkan implementation, testing use only.
 WARNING: panvk is not a conformant vulkan implementation, testing use only.
 ```
-### vkcube from https://packages.ubuntu.com/focal/vulkan-tools
+### vkcube from vulkan-tools
 Run with llvmpipe:
 ```
 $ vkcube
