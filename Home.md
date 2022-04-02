@@ -7,8 +7,6 @@ Version: 22.1~git2204010600.be1b30~oibaf~f
 ```
 
 ### VulkanTest
-Build: `01-VulkanTest$ make`
-
 Run with llvmpipe:
 ```
 01-VulkanTest$ ./VulkanTest.bin
@@ -21,8 +19,6 @@ Run with panvk:
 ```
 
 ### VulkanTutorialTriangle
-Build: `make`
-
 Run with llvmpipe:
 ```
 02-VulkanTutorialTriangle$ ./VulkanTutorialTriangle.bin
@@ -35,7 +31,6 @@ validation layers requested, but not available!
 ```
 
 ### HelloTriangle
-Build: `make`
 Run with llvmpipe:
 ```
 03-HelloTriangle$ ./HelloTriangle.bin
@@ -121,12 +116,6 @@ failed to create logical device
 ```
 
 ### vktri
-Build:
-```
-04-vktri$ mkdir build && cd build
-04-vktri/build$ meson ..
-04-vktri/build$ ninja
-```
 Run with llvmpipe:
 ```
 04-vktri/build$ ./vkcube
