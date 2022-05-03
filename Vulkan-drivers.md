@@ -17,3 +17,4 @@ c++ -Isrc/util/libutil.a.p -Isrc/util -I../dxvk-native/src/util -I../dxvk-native
 ### Raspberry Pi 3 B (BCM2837A0/B0, VideoCore IV 250 MHz, 1 gb ram) + Raspbian 64-bit:
 - https://github.com/q4a/rpi-vk-driver builds fine, but all tests fail + vulkaninfo fail. Original developer `never tested the driver on 64bit`: https://github.com/Yours3lf/rpi-vk-driver/issues/6#issuecomment-649058944
 - Perimeter builds fine, but crashes on startup.
+- Is it possible to fix 64-bt version or merge with v3dv https://gitlab.freedesktop.org/mesa/mesa/-/tree/main/src/broadcom/vulkan ?
